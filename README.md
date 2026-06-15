@@ -6,7 +6,7 @@ KROVA is a lean application scaffold for projects that need a real control-plane
 - Postgres and Drizzle
 - Better Auth magic-link login
 - pg-boss worker queues
-- durable email outbox with EmailIt support
+- durable email outbox via SMTP (nodemailer)
 - Orbit admin for users, queue state, and email visibility
 
 ## Quick Start
@@ -25,7 +25,7 @@ Open `http://localhost:3000`, sign in with a magic link, then promote your user:
 pnpm make:admin you@example.com
 ```
 
-Without `EMAILIT_API_KEY` and `EMAILIT_FROM`, the worker logs emails locally instead of sending them.
+Without `SMTP_HOST`, `SMTP_USER`, and `SMTP_PASS`, the worker logs emails locally instead of sending them.
 
 ## Structure
 

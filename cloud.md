@@ -6,7 +6,7 @@ This repo is intentionally reduced to the reusable scaffold:
 - Postgres with Drizzle
 - Better Auth magic-link authentication
 - pg-boss background worker
-- Email outbox and EmailIt adapter
+- Email outbox with SMTP delivery (nodemailer)
 - Orbit admin with user, queue, and email views
 
 Keep product-specific features out of the scaffold unless they are examples for these primitives.

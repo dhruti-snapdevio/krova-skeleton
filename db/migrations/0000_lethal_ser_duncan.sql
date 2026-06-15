@@ -69,14 +69,14 @@ CREATE TABLE "email_outbox" (
 --> statement-breakpoint
 CREATE TABLE "email_events" (
 	"id" text PRIMARY KEY NOT NULL,
-	"emailit_event_id" text NOT NULL,
+	"provider_event_id" text NOT NULL,
 	"event_type" text NOT NULL,
-	"emailit_email_id" text,
+	"provider_email_id" text,
 	"recipient" text,
 	"payload" jsonb NOT NULL,
 	"occurred_at" timestamp with time zone,
 	"received_at" timestamp with time zone DEFAULT now() NOT NULL,
-	CONSTRAINT "email_events_emailit_event_id_unique" UNIQUE("emailit_event_id")
+	CONSTRAINT "email_events_provider_event_id_unique" UNIQUE("provider_event_id")
 );
 --> statement-breakpoint
 CREATE TABLE "audit_logs" (

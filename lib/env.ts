@@ -12,14 +12,12 @@ const envSchema = z.object({
   NODE_ENV: z
     .enum(["development", "test", "production"])
     .default("development"),
-  EMAILIT_API_KEY: optionalString,
-  EMAILIT_FROM: optionalString,
-  EMAILIT_WEBHOOK_SECRET: optionalString,
   SMTP_HOST: optionalString,
   SMTP_PORT: z.preprocess((v) => (v ? Number(v) : undefined), z.number().optional()),
   SMTP_USER: optionalString,
   SMTP_PASS: optionalString,
   EMAIL_FROM: optionalString,
+  EMAIL_WEBHOOK_SECRET: optionalString,
 });
 
 const parsed = envSchema.safeParse(process.env);

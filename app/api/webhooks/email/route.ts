@@ -6,9 +6,9 @@ import { db } from "@/lib/db";
 import { env } from "@/lib/env";
 
 export async function POST(request: Request) {
-  if (!env.EMAILIT_WEBHOOK_SECRET) {
+  if (!env.EMAIL_WEBHOOK_SECRET) {
     return NextResponse.json(
-      { error: "EMAILIT_WEBHOOK_SECRET is not configured" },
+      { error: "EMAIL_WEBHOOK_SECRET is not configured" },
       { status: 503 }
     );
   }
@@ -20,26 +20,26 @@ export async function POST(request: Request) {
   const eventId = String(payload.id ?? payload.event_id ?? "");
   const eventType = String(payload.type ?? payload.event ?? "unknown");
   const emailObject = payload.email as Record<string, unknown> | undefined;
-  const emailitEmailId = emailObject?.id ? String(emailObject.id) : null;
-  const recipient = emailObject?.to ? String(emailObject.to) : null;
+  const providerEmailId = emailObject?.id ? String(emailObject.id) : null;
+  const recipient = emailObject?.to ?? payload.recipient ?? null;
 
   if (!eventId) {
     return NextResponse.json({ error: "Missing event id" }, { status: 400 });
   }
 
   const existing = await db.query.emailEvents.findFirst({
-    where: eq(emailEvents.emailitEventId, eventId),
+    where: eq(emailEvents.providerEventId, eventId),
   });
   if (existing) {
     return NextResponse.json({ ok: true, duplicate: true });
   }
 
   await db.insert(emailEvents).values({
-    emailitEmailId,
-    emailitEventId: eventId,
+    providerEmailId,
+    providerEventId: eventId,
     eventType,
     payload,
-    recipient,
+    recipient: recipient ? String(recipient) : null,
   });
 
   return NextResponse.json({ ok: true });
@@ -48,7 +48,6 @@ export async function POST(request: Request) {
 function isValidWebhookSecret(request: Request) {
   const authorization = request.headers.get("authorization");
   const candidates = [
-    request.headers.get("x-emailit-webhook-secret"),
     request.headers.get("x-webhook-secret"),
     authorization?.toLowerCase().startsWith("bearer ")
       ? authorization.slice("bearer ".length)
@@ -56,7 +55,7 @@ function isValidWebhookSecret(request: Request) {
   ].filter(Boolean);
 
   return candidates.some((candidate) =>
-    safeEqual(String(candidate), env.EMAILIT_WEBHOOK_SECRET ?? "")
+    safeEqual(String(candidate), env.EMAIL_WEBHOOK_SECRET ?? "")
   );
 }
 

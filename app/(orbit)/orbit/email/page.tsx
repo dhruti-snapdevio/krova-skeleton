@@ -37,7 +37,7 @@ export default async function OrbitEmailPage() {
       <OrbitPageHeader
         eyebrow="Admin"
         title="Email"
-        description="Transactional email queue and inbound EmailIt events."
+        description="Transactional email queue and inbound delivery events."
       />
 
       <div className="grid gap-4 xl:grid-cols-2">
@@ -83,7 +83,7 @@ export default async function OrbitEmailPage() {
         <Card>
           <CardHeader>
             <CardTitle>Events</CardTitle>
-            <CardDescription>Inbound webhook events received from EmailIt.</CardDescription>
+            <CardDescription>Inbound webhook events from your SMTP provider.</CardDescription>
           </CardHeader>
           <CardContent className="overflow-x-auto p-0">
             <Table>

@@ -5,9 +5,9 @@ export const emailEvents = pgTable(
   "email_events",
   {
     id: text("id").primaryKey().$defaultFn(createId),
-    emailitEventId: text("emailit_event_id").notNull().unique(),
+    providerEventId: text("provider_event_id").notNull().unique(),
     eventType: text("event_type").notNull(),
-    emailitEmailId: text("emailit_email_id"),
+    providerEmailId: text("provider_email_id"),
     recipient: text("recipient"),
     payload: jsonb("payload").notNull().$type<Record<string, unknown>>(),
     occurredAt: timestamp("occurred_at", { withTimezone: true }),

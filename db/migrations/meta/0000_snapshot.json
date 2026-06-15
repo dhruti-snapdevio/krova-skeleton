@@ -492,8 +492,8 @@
           "primaryKey": true,
           "notNull": true
         },
-        "emailit_event_id": {
-          "name": "emailit_event_id",
+        "provider_event_id": {
+          "name": "provider_event_id",
           "type": "text",
           "primaryKey": false,
           "notNull": true
@@ -504,8 +504,8 @@
           "primaryKey": false,
           "notNull": true
         },
-        "emailit_email_id": {
-          "name": "emailit_email_id",
+        "provider_email_id": {
+          "name": "provider_email_id",
           "type": "text",
           "primaryKey": false,
           "notNull": false
@@ -586,11 +586,11 @@
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
-        "email_events_emailit_event_id_unique": {
-          "name": "email_events_emailit_event_id_unique",
+        "email_events_provider_event_id_unique": {
+          "name": "email_events_provider_event_id_unique",
           "nullsNotDistinct": false,
           "columns": [
-            "emailit_event_id"
+            "provider_event_id"
           ]
         }
       },
